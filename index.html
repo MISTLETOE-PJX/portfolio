@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="潘俊贤的嵌入式项目作品集，展示 STM32 直流电机闭环控制、ESP32-C3 双轮智能小车和软件项目。">
+  <meta name="theme-color" content="#101616">
+  <title>chashao｜嵌入式项目作品集</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="top shell">
+    <a class="identity" href="#top">chashao<span>项目作品集</span></a>
+    <nav aria-label="主导航"><a class="nav-link" href="#projects">项目一览</a><a class="nav-link" href="#about">关于我</a></nav>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span></span>湖南工程学院 · 软件工程</p>
+        <h1 id="hero-title">嵌入式项目<br><em>作品集</em></h1>
+        <p class="intro">从 STM32 电机闭环控制，到 ESP32-C3 语音小车，记录实机结果和搭建过程。</p>
+        <a class="actions primary" href="#projects">浏览项目</a>
+      </div>
+      <button class="hero-media reactive" type="button" data-project="esp32" aria-label="查看 ESP32-C3 双轮智能小车">
+        <span class="hero-art" aria-hidden="true">
+          <span class="art-chip">ESP32-C3</span>
+          <span class="art-display"><i></i><i></i></span>
+          <span class="art-line"></span>
+        </span>
+        <span class="hero-caption">ESP32-C3 双轮智能小车 <span>查看项目</span></span>
+      </button>
+    </section>
+    <section class="project-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-title"><h2 id="projects-title">项目一览</h2><p>点击项目查看成果与过程</p></div>
+      <div class="featured">
+        <button type="button" class="card reactive" data-project="stm32">
+          <span class="card-visual motor">
+            <span class="visual-label">目标到位误差</span>
+            <span class="visual-feature">±2°<small> 以内</small></span>
+            <span class="visual-label">−180° / +180° / −180° / 0°</span>
+          </span>
+          <span class="card-copy">
+            <span class="stack">STM32F103C8 · MPU6050 · PWM</span>
+            <strong>STM32 直流电机角度闭环控制</strong>
+            <span class="summary">实机通过双向整圈与回零，各目标点到位误差在 ±2° 内。</span>
+            <span class="read">查看项目</span>
+          </span>
+        </button>
+        <button type="button" class="card reactive" data-project="esp32">
+          <span class="card-visual robot">
+            <span class="visual-label">语音交互</span>
+            <span class="visual-feature">DeepSeek</span>
+            <span class="visual-label">对话 / 前进 / 后退 / 转向</span>
+          </span>
+          <span class="card-copy">
+            <span class="stack">ESP32-C3 · 双电机驱动 · DeepSeek</span>
+            <strong>ESP32-C3 双轮智能小车</strong>
+            <span class="summary">接入 DeepSeek 大模型，实测语音对话及语音控制前进、后退和转向。</span>
+            <span class="read">查看项目</span>
+          </span>
+        </button>
+      </div>
+      <div class="secondary-projects">
+        <button type="button" class="compact reactive" data-project="suiji">
+          <span class="stack">Android · Kotlin · OCR</span>
+          <strong>随记 Android 记账应用</strong>
+          <span class="summary">真机验证 3 条微信历史凭证识别及去重。</span>
+          <span class="read">查看项目</span>
+        </button>
+        <button type="button" class="compact reactive" data-project="codex">
+          <span class="stack">Python · JavaScript · GitHub Pages</span>
+          <strong>Codex Token 用量统计工具</strong>
+          <span class="summary">按日、按周和累计查看本机会话记录的用量。</span>
+          <span class="read">查看项目</span>
+        </button>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div><h2 id="about-title">关于我</h2><p class="about-name">潘俊贤</p><p class="about-school">湖南工程学院 · 软件工程本科</p></div>
+      <div>
+        <p>关注嵌入式软件开发和车载方向，有 C 固件开发、串口通信、外设联调和电机闭环控制的项目实践。</p>
+        <dl>
+          <div><dt>预计毕业</dt><dd>2028 年</dd></div>
+          <div><dt>实习安排</dt><dd>随时到岗，可实习三个月及以上</dd></div>
+          <div><dt>在校经历</dt><dd>两学年获校级奖学金，已通过大学英语四级</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>chashao</span><a href="#top">返回顶部</a></footer>
+  <dialog id="project-dialog" aria-labelledby="detail-title">
+    <div class="detail">
+      <button type="button" class="close" aria-label="关闭项目详情"><span aria-hidden="true">×</span></button>
+      <p class="stack" id="detail-stack"></p>
+      <h2 id="detail-title"></h2>
+      <p id="detail-lead" class="detail-lead"></p>
+      <ul id="detail-notes"></ul>
+      <section id="project-gallery" aria-labelledby="gallery-title" hidden>
+        <h3 id="gallery-title">实机影像</h3>
+        <p id="media-empty">影像待补充</p>
+        <div id="detail-media"></div>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
