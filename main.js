@@ -6,8 +6,40 @@ const notes = document.querySelector('#detail-notes');
 const gallery = document.querySelector('#project-gallery');
 const emptyState = document.querySelector('#media-empty');
 const mediaList = document.querySelector('#detail-media');
+const githubUpload = document.querySelector('#github-upload');
+const uploadBase = 'https://github.com/MISTLETOE-PJX/portfolio/upload/main/media/';
+const imageExtensions = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif']);
+const videoExtensions = new Set(['mp4', 'webm', 'mov']);
 let previousHash = '';
 let opener;
+let openedProject;
+let mediaIndex;
+
+function readMediaIndex() {
+  if (location.protocol === 'file:') return Promise.resolve([]);
+  mediaIndex ??= fetch('media-index.json', { cache: 'no-cache' }).then((response) => {
+    if (!response.ok) throw new Error('Unable to load media index');
+    return response.json();
+  }).catch(() => {
+    mediaIndex = undefined;
+    return [];
+  });
+  return mediaIndex;
+}
+
+function discoverMedia(paths, key) {
+  return paths.flatMap((path) => {
+    if (!path.startsWith('/media/' + key + '/')) return [];
+    const parts = path.slice(1).split('/');
+    const fileName = parts.at(-1);
+    const dot = fileName.lastIndexOf('.');
+    if (dot <= 0) return [];
+    const extension = fileName.slice(dot + 1).toLowerCase();
+    const type = videoExtensions.has(extension) ? 'video' : imageExtensions.has(extension) ? 'image' : '';
+    if (!type) return [];
+    return [{ type, src: parts.map(encodeURIComponent).join('/'), caption: fileName.slice(0, dot) }];
+  });
+}
 
 function mediaFigure(item) {
   const figure = document.createElement('figure');
@@ -51,9 +83,26 @@ function openProject(key, button) {
     return item;
   }));
   const media = project.media ?? [];
-  mediaList.replaceChildren(...media.map(mediaFigure));
   gallery.hidden = !project.media;
-  emptyState.hidden = media.length !== 0;
+  const view = { key };
+  openedProject = view;
+  const renderMedia = (items) => {
+    if (openedProject !== view) return;
+    mediaList.replaceChildren(...items.map(mediaFigure));
+    emptyState.hidden = items.length !== 0;
+  };
+  renderMedia(media);
+  if (project.media) {
+    githubUpload.href = uploadBase + key;
+    void readMediaIndex().then((paths) => {
+      const combined = new Map(media.map(item => [new URL(item.src, location.href).href, item]));
+      for (const item of discoverMedia(paths, key)) {
+        const address = new URL(item.src, location.href).href;
+        if (!combined.has(address)) combined.set(address, item);
+      }
+      renderMedia([...combined.values()]);
+    });
+  }
   previousHash = button ? window.location.hash : '#projects';
   if (window.location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
   dialog.showModal();
@@ -72,6 +121,7 @@ dialog.addEventListener('click', (event) => {
       event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
 dialog.addEventListener('close', () => {
+  openedProject = undefined;
   mediaList.replaceChildren();
   history.replaceState(null, '', previousHash || location.pathname + location.search);
   if (opener) opener.focus({ preventScroll: true });

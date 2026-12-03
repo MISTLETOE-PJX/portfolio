@@ -95,6 +95,8 @@ dialog::backdrop { background: #030807c9; backdrop-filter: blur(4px); }
 .detail ul { color: var(--muted); padding-inline-start: 22px; }
 .detail li + li { margin-top: .4rem; }
 .detail h3 { margin-block: 23px 13px; }
+.upload-link { display: inline-block; margin-bottom: 10px; padding: 6px 12px; border-radius: 5px; border: 1px solid #496155; color: var(--accent); font-size: .9rem; }
+.upload-link:hover { border-color: var(--accent); }
 #media-empty { padding: 17px; border: 1px dashed #496155; border-radius: 8px; color: var(--muted); }
 figure { margin: 0 0 20px; }
 figure:last-child { margin-bottom: 0; }
